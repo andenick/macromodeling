@@ -1,0 +1,127 @@
+# ============ MacroModeling code-only .gitignore ============
+# --- Data trees (Inputs is ~13G and contains ~27 VENDORED third-party git repos) ---
+Inputs/
+Outputs/
+Archives/
+_archive/
+Technical/data/
+Technical/Knowledge_Base/
+Technical/logs/
+Technical/archive/
+Technical/AnuData/
+Technical/HDARP_Processing/
+Technical/HDARP_Integration/
+**/data/raw/
+**/data/processed/
+
+# --- Any nested third-party git repos (vendored code) ---
+**/External_Code/
+
+# --- Data / large binary file types ---
+*.parquet
+*.feather
+*.fst
+*.rdb
+*.rds
+*.RData
+*.mat
+*.sqlite
+*.sqlite3
+*.db
+*.duckdb
+*.zip
+*.7z
+*.tar
+*.tar.gz
+*.gz
+*.xlsx
+*.xls
+*.csv
+*.tsv
+*.pdf
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.docx
+*.doc
+*.pptx
+*.h5
+*.nc
+*.dta
+*.sav
+
+# --- Notebooks (often embed large data/outputs) ---
+*.ipynb
+
+# --- Caches / build ---
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.eggs/
+.pytest_cache/
+**/.pytest_cache/
+.ipynb_checkpoints/
+*_cache/
+.mypy_cache/
+.ruff_cache/
+build/
+dist/
+node_modules/
+
+# --- Virtual envs ---
+.venv/
+venv/
+env/
+ENV/
+
+# --- Secrets / credentials ---
+*.env
+.env
+.env.*
+api_keys*
+*.key
+*.pem
+credentials*
+secrets*
+*token*
+*.secret
+
+# --- LaTeX build artifacts ---
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# --- IDE / OS ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.backup_*
+.backup_*
+
+# --- Internal session/process docs (Arcanum Publication Hygiene Standard) ---
+**/Handoffs/
+**/HANDOFF_*.md
+**/*HANDOFF*.md
+**/PROGRESS_LOG.md
+**/*PROGRESS_LOG.md
+.claude/
+.cursor/
+CLAUDE.md
+AGENTS.md
+**/*_PLAN.md
+**/REBUILD_PLAN.md
+**/NEXT_STEPS*.md
+**/DECISION_LOG*.md
+**/*WISHLIST*.md
+**/docs/superpowers/
+**/GL_EQUATION_AUDIT.md
+**/ARCHIVE_MIGRATION_NOTICE.md
+**/DYNARE_GUIDE.md
+**/*TECHNICAL_README.md
