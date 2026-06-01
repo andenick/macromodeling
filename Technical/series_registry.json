@@ -1,0 +1,180 @@
+{
+  "project": "MacroModeling",
+  "version": "2.0.0",
+  "description": "Macroeconomic data series for model calibration and validation across traditions",
+  "created": "2026-04-14",
+  "updated": "2026-05-04",
+  "series": {
+    "RGDP_US": {
+      "name": "Real GDP (US)",
+      "source": "FRED:GDPC1",
+      "frequency": "quarterly",
+      "units": "billions_chained_2017",
+      "period": "1947Q1-present",
+      "used_by": ["SFC", "NK", "RBC", "VAR"],
+      "status": "registered"
+    },
+    "NGDP_US": {
+      "name": "Nominal GDP (US)",
+      "source": "FRED:GDP",
+      "frequency": "quarterly",
+      "units": "billions_current",
+      "period": "1947Q1-present",
+      "used_by": ["SFC", "SAM"],
+      "status": "registered"
+    },
+    "CONS_US": {
+      "name": "Personal Consumption Expenditure (Real)",
+      "source": "FRED:PCECC96",
+      "frequency": "quarterly",
+      "units": "billions_chained_2017",
+      "period": "1947Q1-present",
+      "used_by": ["SFC", "RBC", "NK"],
+      "status": "registered"
+    },
+    "INV_US": {
+      "name": "Gross Private Domestic Investment (Real)",
+      "source": "FRED:GPDIC1",
+      "frequency": "quarterly",
+      "units": "billions_chained_2017",
+      "period": "1947Q1-present",
+      "used_by": ["SFC", "RBC", "Kaleckian"],
+      "status": "registered"
+    },
+    "GOV_US": {
+      "name": "Government Consumption + Investment (Real)",
+      "source": "FRED:GCEC1",
+      "frequency": "quarterly",
+      "units": "billions_chained_2017",
+      "period": "1947Q1-present",
+      "used_by": ["SFC", "NK"],
+      "status": "registered"
+    },
+    "UNRATE_US": {
+      "name": "Unemployment Rate",
+      "source": "FRED:UNRATE",
+      "frequency": "monthly",
+      "units": "percent",
+      "period": "1948M1-present",
+      "used_by": ["NK", "VAR", "Kaleckian"],
+      "status": "registered"
+    },
+    "CPIAUCSL_US": {
+      "name": "CPI All Urban Consumers",
+      "source": "FRED:CPIAUCSL",
+      "frequency": "monthly",
+      "units": "index_1982_84_100",
+      "period": "1947M1-present",
+      "used_by": ["NK", "VAR"],
+      "status": "registered"
+    },
+    "FEDFUNDS_US": {
+      "name": "Federal Funds Rate",
+      "source": "FRED:FEDFUNDS",
+      "frequency": "monthly",
+      "units": "percent_annual",
+      "period": "1954M7-present",
+      "used_by": ["NK", "VAR", "SFC"],
+      "status": "registered"
+    },
+    "PROFIT_SHARE_US": {
+      "name": "Corporate Profits / GDP",
+      "source": "FRED:CP/GDP",
+      "frequency": "quarterly",
+      "units": "ratio",
+      "period": "1947Q1-present",
+      "used_by": ["Kaleckian", "Sraffian", "SFC"],
+      "status": "registered"
+    },
+    "WAGE_SHARE_US": {
+      "name": "Compensation of Employees / GDP",
+      "source": "FRED:COE/GDP",
+      "frequency": "quarterly",
+      "units": "ratio",
+      "period": "1947Q1-present",
+      "used_by": ["Kaleckian", "Sraffian", "SFC"],
+      "status": "registered"
+    },
+    "CAP_UTIL_US": {
+      "name": "Capacity Utilization (Manufacturing)",
+      "source": "FRED:TCU",
+      "frequency": "monthly",
+      "units": "percent",
+      "period": "1967M1-present",
+      "used_by": ["Kaleckian", "Sraffian"],
+      "status": "registered"
+    },
+    "LABOR_PROD_US": {
+      "name": "Output per Hour (Nonfarm Business)",
+      "source": "FRED:OPHNFB",
+      "frequency": "quarterly",
+      "units": "index_2017_100",
+      "period": "1947Q1-present",
+      "used_by": ["RBC", "Kaleckian", "Sraffian"],
+      "status": "registered"
+    },
+    "TFP_US": {
+      "name": "Total Factor Productivity (Utilization-Adjusted)",
+      "source": "FRED:DTFP",
+      "frequency": "quarterly",
+      "units": "percent_change",
+      "period": "1947Q2-present",
+      "used_by": ["RBC"],
+      "status": "registered"
+    },
+    "GOV_DEBT_GDP_US": {
+      "name": "Federal Debt to GDP Ratio",
+      "source": "FRED:GFDEGDQ188S",
+      "frequency": "quarterly",
+      "units": "percent",
+      "period": "1966Q1-present",
+      "used_by": ["SFC", "SAM"],
+      "status": "registered"
+    },
+    "CURRENT_ACCOUNT_US": {
+      "name": "Current Account Balance",
+      "source": "FRED:NETFI",
+      "frequency": "quarterly",
+      "units": "billions_current",
+      "period": "1960Q1-present",
+      "used_by": ["SFC", "SAM"],
+      "status": "registered"
+    },
+    "M2_US": {
+      "name": "M2 Money Stock",
+      "source": "FRED:M2SL",
+      "frequency": "monthly",
+      "units": "billions_current",
+      "period": "1959M1-present",
+      "used_by": ["SFC", "VAR"],
+      "status": "registered"
+    },
+    "SP500_US": {
+      "name": "S&P 500 Index",
+      "source": "FRED:SP500",
+      "frequency": "daily",
+      "units": "index",
+      "period": "1957-present",
+      "used_by": ["HetAgent", "SFC"],
+      "status": "registered"
+    },
+    "GINI_US": {
+      "name": "Gini Coefficient (Household Income)",
+      "source": "FRED:SIPOVGINIUSA",
+      "frequency": "annual",
+      "units": "index_0_1",
+      "period": "1974-present",
+      "used_by": ["HetAgent"],
+      "status": "registered"
+    },
+    "SAVING_RATE_US": {
+      "name": "Personal Saving Rate",
+      "source": "FRED:PSAVERT",
+      "frequency": "monthly",
+      "units": "percent",
+      "period": "1959M1-present",
+      "used_by": ["SFC", "RBC", "HetAgent"],
+      "status": "registered"
+    }
+  }
+}
