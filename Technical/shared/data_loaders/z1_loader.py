@@ -2,19 +2,20 @@
 Z.1 Financial Accounts Data Loader
 ===================================
 
-Load and process Federal Reserve Z.1 Financial Accounts data from Robin database.
+Load and process Federal Reserve Z.1 Financial Accounts data.
 
 The Z.1 release (Financial Accounts of the United States) provides comprehensive data on:
 - Sectoral balance sheets (assets and liabilities)
 - Transaction flows (sources and uses of funds)
 - Integrated macroeconomic accounts (NIPA + Z.1 integration)
 
-Data location in Robin: /d/Arcanum/Robin/DATA/ConsumerFinance/Z1/csv/
+Data location: set the DATA_ROOT environment variable, or place CSVs under
+Inputs/Data/ConsumerFinance/Z1/csv/ in the project tree.
 
-Author: Claude (MacroModeling Project)
-Date: 2025-10-10
+MacroModeling Project
 """
 
+import os
 import pandas as pd
 import numpy as np
 from pathlib import Path
@@ -58,14 +59,18 @@ class Z1Loader:
         Parameters:
         -----------
         data_dir : str, optional
-            Path to Z.1 CSV files. If None, uses default Robin location.
+            Path to Z.1 CSV files. If None, uses the DATA_ROOT environment
+            variable (DATA_ROOT/ConsumerFinance/Z1/csv) or the repo-relative
+            Inputs/Data/ConsumerFinance/Z1/csv.
         """
         if data_dir is None:
-            # Default Robin location
-            data_dir = "/d/Arcanum/Robin/DATA/ConsumerFinance/Z1/csv"
+            root = os.environ.get("DATA_ROOT")
+            if root:
+                data_dir = str(Path(root) / "ConsumerFinance" / "Z1" / "csv")
+            else:
+                data_dir = str(Path(__file__).parents[3] / "Inputs" / "Data" / "ConsumerFinance" / "Z1" / "csv")
 
         # Handle MINGW/Git Bash paths on Windows
-        import os
         import platform
         if platform.system() == 'Windows' and data_dir.startswith('/'):
             # Convert /d/path to D:/path for Windows Path objects
@@ -78,7 +83,7 @@ class Z1Loader:
         if not self.data_dir.exists():
             raise FileNotFoundError(
                 f"Z.1 data directory not found: {self.data_dir}\n"
-                f"Please verify Robin database location."
+                f"Set the DATA_ROOT environment variable or place data in Inputs/Data/ConsumerFinance/Z1/csv."
             )
 
         self.metadata = {
@@ -584,4 +589,4 @@ if __name__ == "__main__":
     except FileNotFoundError as e:
         print(f"ERROR: {e}")
         print("\nThe Z.1 data directory was not found.")
-        print("This is expected if running outside the Robin environment.")
+        print("This is expected if the data directory is not present locally.")
