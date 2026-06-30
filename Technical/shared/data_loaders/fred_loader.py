@@ -3,7 +3,7 @@ FRED Data Loader
 ==================
 
 Pull macroeconomic time series directly from FRED via fredapi.
-Stores locally in Inputs/Robin/FRED/ following Druck conventions.
+Stores locally in a project cache directory (Inputs/FRED/).
 
 Covers 1947Q1-present for most series. Full interest rate coverage from 1954Q3.
 """
@@ -42,7 +42,7 @@ class FREDLoader:
     """Load macro data from FRED. Caches locally."""
 
     def __init__(self, api_key: Optional[str] = None, cache_dir: Optional[str] = None):
-        self.cache_dir = Path(cache_dir) if cache_dir else Path(__file__).parents[3] / 'Inputs' / 'Robin' / 'FRED'
+        self.cache_dir = Path(cache_dir) if cache_dir else Path(__file__).parents[3] / 'Inputs' / 'FRED'
         self.cache_dir.mkdir(parents=True, exist_ok=True)
 
         self._fred = None
@@ -52,19 +52,28 @@ class FREDLoader:
 
     @staticmethod
     def _resolve_api_key() -> Optional[str]:
-        """Resolve FRED API key using Robin's standard chain."""
+        """Resolve FRED API key from environment or a local secrets file.
+
+        Resolution order:
+        1. ``FRED_API_KEY`` environment variable (e.g. from a local ``.env``).
+        2. An optional key-store ``.env`` pointed at by the ``DATA_KEYS``
+           environment variable, parsed for a ``FRED_API_KEY=`` line.
+        3. ``Technical/.secrets/fred_api_key.txt``.
+        """
         key = os.environ.get('FRED_API_KEY')
         if key and key != 'YOUR_FRED_API_KEY':
             return key
 
-        robin_keys = Path('D:/Arcanum/Council/Robin/ADMIN/api-keys/api-keys/economic-data-keys.env')
-        if robin_keys.exists():
-            for line in robin_keys.read_text().splitlines():
-                line = line.strip()
-                if line.startswith('FRED_API_KEY') and '=' in line:
-                    val = line.split('=', 1)[1].strip().strip("'\"")
-                    if val and val != 'YOUR_FRED_API_KEY':
-                        return val
+        data_keys = os.environ.get('DATA_KEYS')
+        if data_keys:
+            keys_path = Path(data_keys)
+            if keys_path.exists():
+                for line in keys_path.read_text().splitlines():
+                    line = line.strip()
+                    if line.startswith('FRED_API_KEY') and '=' in line:
+                        val = line.split('=', 1)[1].strip().strip("'\"")
+                        if val and val != 'YOUR_FRED_API_KEY':
+                            return val
 
         secrets_path = Path(__file__).parents[2] / '.secrets' / 'fred_api_key.txt'
         if secrets_path.exists():

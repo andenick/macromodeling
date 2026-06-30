@@ -1,6 +1,6 @@
 # MacroModeling - Python Dependencies
 # Multi-tradition macroeconomic model library
-# Install into D:/Arcanum/.venv
+# Install into a virtualenv (python -m venv .venv)
 # Version: 2.0.0 (2026-05-01)
 
 # Core numerical computing
@@ -16,7 +16,7 @@ plotly>=5.15.0
 # Configuration
 pyyaml>=6.0
 
-# Excel support (Druck: one sheet per file)
+# Excel support
 openpyxl>=3.1.0
 xlsxwriter>=3.1.0
 

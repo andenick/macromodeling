@@ -2,12 +2,13 @@
 ALFRED/FRED Economic Data Loader
 =================================
 
-Load and process economic data from ALFRED (Archival FRED) database in Robin.
+Load and process economic data from the ALFRED (Archival FRED) database.
 
 ALFRED provides historical vintage data from the Federal Reserve Economic Data (FRED).
 Each vintage represents the data as it was known at a specific point in time.
 
-Data location in Robin: /d/Arcanum/Robin/DATA/ALFRED/
+Data location: set the DATA_ROOT environment variable, or place CSVs under
+Inputs/Data/ALFRED/ in the project tree.
 
 Key series available:
 - DSPI: Disposable Personal Income
@@ -16,10 +17,10 @@ Key series available:
 - GDPC1: Real Gross Domestic Product
 - GCE: Government Consumption Expenditures
 
-Author: Claude (MacroModeling Project)
-Date: 2025-10-10
+MacroModeling Project
 """
 
+import os
 import pandas as pd
 import numpy as np
 from pathlib import Path
@@ -68,14 +69,17 @@ class ALFREDLoader:
         Parameters:
         -----------
         data_dir : str, optional
-            Path to ALFRED CSV files. If None, uses default Robin location.
+            Path to ALFRED CSV files. If None, uses the DATA_ROOT environment
+            variable (DATA_ROOT/ALFRED) or the repo-relative Inputs/Data/ALFRED.
         """
         if data_dir is None:
-            # Default Robin location
-            data_dir = "/d/Arcanum/Robin/DATA/ALFRED"
+            root = os.environ.get("DATA_ROOT")
+            if root:
+                data_dir = str(Path(root) / "ALFRED")
+            else:
+                data_dir = str(Path(__file__).parents[3] / "Inputs" / "Data" / "ALFRED")
 
         # Handle MINGW/Git Bash paths on Windows
-        import os
         import platform
         if platform.system() == 'Windows' and data_dir.startswith('/'):
             # Convert /d/path to D:/path for Windows Path objects
@@ -88,7 +92,7 @@ class ALFREDLoader:
         if not self.data_dir.exists():
             raise FileNotFoundError(
                 f"ALFRED data directory not found: {self.data_dir}\n"
-                f"Please verify Robin database location."
+                f"Set the DATA_ROOT environment variable or place data in Inputs/Data/ALFRED."
             )
 
         self.metadata = {
@@ -522,4 +526,4 @@ if __name__ == "__main__":
     except FileNotFoundError as e:
         print(f"ERROR: {e}")
         print("\nThe ALFRED data directory was not found.")
-        print("This is expected if running outside the Robin environment.")
+        print("This is expected if the data directory is not present locally.")

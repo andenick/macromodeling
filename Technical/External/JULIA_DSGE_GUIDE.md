@@ -2,7 +2,7 @@
 
 ## Installation
 
-Julia 1.12.6 is installed at `C:\Users\anden\AppData\Local\Programs\Julia-1.12.6\`.
+These notes assume Julia 1.12.x installed via [juliaup](https://github.com/JuliaLang/juliaup) (or from julialang.org) and available as `julia` on your `PATH`. Substitute `<JULIA_INSTALL_DIR>` for your local install path where needed.
 
 ## Available Julia Packages
 
@@ -43,6 +43,10 @@ To use: install Julia 1.10 LTS via juliaup, then `Pkg.add("DSGE")`.
 Source repo: `Inputs/External_Code/DSGE.jl/`
 
 ## Running Julia
-```powershell
-& "C:\Users\anden\AppData\Local\Programs\Julia-1.12.6\bin\julia.exe"
+```bash
+# Julia on PATH (recommended):
+julia
+
+# Or call the executable directly from your install:
+# <JULIA_INSTALL_DIR>/bin/julia
 ```

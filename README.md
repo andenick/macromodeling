@@ -24,13 +24,17 @@ Build the most thorough open collection of macroeconomic models, each implemente
 
 ## Architecture
 
+Directories marked **(local-only)** are gitignored — they hold large source PDFs,
+vendored third-party repos, generated data, and run outputs, so they are not part
+of the published repository and will not appear on a fresh clone.
+
 ```
 MacroModeling/
-  Inputs/
+  Inputs/                (local-only) source PDFs, data, vendored code
     Papers/              Source PDFs organized by tradition
     Data/                Economic data (FRED, BEA, Z.1)
   Technical/
-    Knowledge_Base/      Extracted equations, tables, parameters
+    Knowledge_Base/      (local-only) Extracted equations, tables, parameters
     Models/              Implementations organized by tradition
       SFC/
         godley_lavoie/   Godley-Lavoie textbook models (3 implemented)
@@ -42,12 +46,12 @@ MacroModeling/
       visualization/     Plotting and comparison tools
       calibration/       Calibration infrastructure
       validation/        Cross-model validation
-    AnuData/           Empirical model estimation and comparison
+    AnuData/             (local-only) Empirical model estimation and comparison
     ANU_REPLICATOR/      Replication of published data series
-    series_registry.json Anu Suite single source of truth
+    series_registry.json Series registry — single source of truth
     MODEL_TAXONOMY.md    Classification of all model families
     MODEL_CATALOG.md     Specific implementation targets
-  Outputs/
+  Outputs/               (local-only) generated simulation outputs and reports
     Data/                Model simulation outputs
     Reports/             Analysis reports (LaTeX -> PDF)
     Comparisons/         Cross-tradition comparison results
@@ -115,5 +119,7 @@ This project began as "Levy Macro Model" (October 2025), focused on implementing
 ---
 
 **Version**: 7.0.0
-**Last Updated**: 2026-05-05
-**53 native models | 161 tests | 25 FRED series | 6 historical eras | 11 traditions | 27 repos | 53/53 equation cards | 53/53 mechanism tags | 33 PARAM_SPACES | 139x fast solver | ModelWorkbench | 10 reusable EquationBlocks | All gaps closed**
+**Last Updated**: 2026-06-30
+**Coverage**: 53 native model implementations across 11 traditions, with cross-model
+comparison utilities and a shared calibration/validation framework. See
+`Technical/MODEL_CATALOG.md` for the authoritative, per-model implementation status.
