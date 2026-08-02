@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+title: "MacroModeling: a cross-tradition macroeconomic model library"
+message: "If you use this software, please cite it using the metadata from this file."
+type: software
+authors:
+  - family-names: Anderson
+    given-names: Nicholas
+    email: nickawebbox@gmail.com
+    affiliation: "The New School for Social Research"
+    # orcid: "https://orcid.org/0000-0000-0000-0000"  # Nick to fill
+repository-code: "https://github.com/andenick/macromodeling"
+abstract: >-
+  A comprehensive macroeconomic model library spanning heterodox and mainstream
+  traditions: 53 native model implementations across 11 traditions (Stock-Flow
+  Consistent, DSGE, New Keynesian, Real Business Cycle, VAR/SVAR/BVAR,
+  Heterogeneous Agent, Input-Output, Kaleckian, Sraffian, Overlapping
+  Generations, and Agent-Based). Each model is implemented from primary sources
+  with documented equations, calibration, and empirical validation, traceable to
+  its source paper, alongside cross-model comparison and shared
+  calibration/validation utilities.
+keywords:
+  - macroeconomics
+  - stock-flow-consistent
+  - dsge
+  - heterodox-economics
+  - model-library
+version: "7.0.0"
+date-released: "2026-06-30"  # per README footer; no git tag - verify
+license: MIT
