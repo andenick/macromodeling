@@ -11,7 +11,7 @@ Usage:
     python replicate.py --process-only   # Only run P## scripts
     python replicate.py --dry-run        # Show what would run
 
-Data sources (via Robin / shared data loaders):
+Data sources (via the shared data loaders in Technical/shared/data_loaders):
     - Z.1 Financial Accounts (sectoral balance sheets)
     - FRED macro series (GDP, CPI, unemployment, rates)
     - BEA NIPA (national accounts components)
