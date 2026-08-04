@@ -13,9 +13,23 @@ for subdir in ['SFC/godley_lavoie', 'SFC/levy_institute', 'SFC', 'DSGE', 'RBC', 
                'HetAgent', 'NK', 'IO', 'ABM', 'OG']:
     sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'Models', subdir))
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'shared'))
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'empirical_studies', 'scripts'))
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'replication', 'scripts', 'loading'))
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'replication', 'scripts', 'processing'))
+
+# Technical/empirical_studies/ is a local-only tree (see .gitignore) and is not
+# part of the published repository. Only put it on sys.path when it actually
+# exists; the tests that depend on it are skipped otherwise, so a fresh clone
+# reports skips rather than failures for deliberately-withheld code.
+_STUDIES_SCRIPTS = os.path.join(os.path.dirname(__file__), '..', 'empirical_studies', 'scripts')
+HAS_LOCAL_STUDIES = os.path.isdir(_STUDIES_SCRIPTS)
+if HAS_LOCAL_STUDIES:
+    sys.path.insert(0, _STUDIES_SCRIPTS)
+
+requires_local_studies = pytest.mark.skipif(
+    not HAS_LOCAL_STUDIES,
+    reason="requires the local-only Technical/empirical_studies/ tree "
+           "(not published; see .gitignore)",
+)
 
 
 # === SFC Models ===
@@ -873,6 +887,7 @@ class TestCalibration:
         assert t.weight == 1.0
 
 
+@requires_local_studies
 class TestCrossTraditionStudy:
     def test_cross_tradition_study_runs(self):
         """Verify the flagship study script runs without error."""
@@ -1185,6 +1200,7 @@ class TestValidationV01:
         assert 'passed' in report.columns
 
 
+@requires_local_studies
 class TestVARStudy02:
     def test_var_study_runs(self):
         from study_var_identification import run_study
