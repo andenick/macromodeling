@@ -13,9 +13,9 @@ for subdir in ['SFC/godley_lavoie', 'SFC/levy_institute', 'SFC', 'DSGE', 'RBC', 
                'HetAgent', 'NK', 'IO', 'ABM', 'OG']:
     sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'Models', subdir))
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'shared'))
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'AnuData', 'scripts'))
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'ANU_REPLICATOR', 'scripts', 'loading'))
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'ANU_REPLICATOR', 'scripts', 'processing'))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'empirical_studies', 'scripts'))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'replication', 'scripts', 'loading'))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'replication', 'scripts', 'processing'))
 
 
 # === SFC Models ===
@@ -873,11 +873,11 @@ class TestCalibration:
         assert t.weight == 1.0
 
 
-class TestAnuDataStudy:
+class TestCrossTraditionStudy:
     def test_cross_tradition_study_runs(self):
         """Verify the flagship study script runs without error."""
         import importlib.util
-        script_path = os.path.join(os.path.dirname(__file__), '..', 'AnuData', 'scripts',
+        script_path = os.path.join(os.path.dirname(__file__), '..', 'empirical_studies', 'scripts',
                                     'study_cross_tradition_fiscal.py')
         spec = importlib.util.spec_from_file_location("study", script_path)
         mod = importlib.util.module_from_spec(spec)
@@ -1146,7 +1146,7 @@ class TestEmpiricalIO:
         assert all(om > 1)
 
 
-# === WP7: AnuData Study 02 ===
+# === WP7: Empirical Study 02 ===
 
 class TestCholeskyVARBootstrap:
     def test_bootstrap_irfs(self):
@@ -1170,11 +1170,11 @@ class TestCholeskyVARBootstrap:
         assert 0 <= result['p_value'] <= 1
 
 
-class TestAnuV01:
+class TestValidationV01:
     def test_validation_report(self):
         from L01_load_calibration_targets import load_targets
         from P01_compute_ratios import compute_ratios
-        sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'ANU_REPLICATOR', 'scripts', 'validation'))
+        sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'replication', 'scripts', 'validation'))
         from V01_validate_targets import validate_targets
         from pathlib import Path
         root = Path(os.path.dirname(__file__)).parent.parent
@@ -1194,21 +1194,21 @@ class TestVARStudy02:
             assert len(irf) > 0
 
 
-# === WP8: Anu Suite Pipeline ===
+# === WP8: Replication Pipeline ===
 
-class TestAnuPipeline:
+class TestReplicationPipeline:
     @pytest.fixture(autouse=True)
     def _project_root(self):
         from pathlib import Path
         # tests/ -> Technical/ -> MacroModeling/
         self.project_root = Path(os.path.dirname(__file__)).parent.parent
 
-    def test_anu_loading(self):
+    def test_replication_loading(self):
         from L01_load_calibration_targets import load_targets
         df = load_targets(self.project_root)
         assert len(df.columns) == 19
 
-    def test_anu_processing(self):
+    def test_replication_processing(self):
         from L01_load_calibration_targets import load_targets
         from P01_compute_ratios import compute_ratios
         load_targets(self.project_root)

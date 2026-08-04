@@ -102,7 +102,7 @@ def load_targets(project_root: Path = None) -> pd.DataFrame:
 
     result = pd.DataFrame(all_series)
     # Save
-    out_dir = project_root / 'Technical' / 'ANU_REPLICATOR' / 'data' / 'raw-data'
+    out_dir = project_root / 'Technical' / 'replication' / 'data' / 'raw-data'
     out_dir.mkdir(parents=True, exist_ok=True)
     out_path = out_dir / 'calibration_targets.csv'
     result.to_csv(out_path)

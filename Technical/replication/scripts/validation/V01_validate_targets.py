@@ -34,7 +34,7 @@ def validate_targets(project_root: Path = None) -> pd.DataFrame:
     if project_root is None:
         project_root = Path(__file__).parents[3]
 
-    summary_path = project_root / 'Technical' / 'ANU_REPLICATOR' / 'data' / 'raw-data' / 'calibration_summary.csv'
+    summary_path = project_root / 'Technical' / 'replication' / 'data' / 'raw-data' / 'calibration_summary.csv'
     if not summary_path.exists():
         raise FileNotFoundError(f"Run P01 first: {summary_path}")
 
