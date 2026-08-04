@@ -18,7 +18,8 @@ to produce a US sectoral balance framework.
 
 14 equations from WP 919 + SAM construction methodology.
 
-Source: Technical/Knowledge_Base/SFC/Zezza_Zezza___Design_of_Empirical_SFC_Models_Levy_WP_919/
+Source: Zezza, G. & Zezza, F. (2019), "On the Design of Empirical Stock-Flow
+        Consistent Models", Levy Economics Institute Working Paper No. 919.
 """
 
 import numpy as np

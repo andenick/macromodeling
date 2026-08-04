@@ -1,72 +1,41 @@
 # MacroModeling - Python Dependencies
-# Multi-tradition macroeconomic model library
-# Install into a virtualenv (python -m venv .venv)
-# Version: 2.0.0 (2026-05-01)
+#
+# Everything listed here is imported by code in this repository. Install into
+# a virtualenv:
+#
+#     python -m venv .venv
+#     .venv/Scripts/activate     # Windows;  source .venv/bin/activate on Unix
+#     pip install -r Technical/requirements.txt
+#
+# Then run the test suite from the repository root:
+#
+#     pytest Technical/tests/test_all_models.py
+#
+# The optional external model packages (econpizza, gEconpy, econ-ark,
+# quantecon, sfc_models, pysolve3, sequence-jacobian, ...) surveyed in
+# Technical/External/README.md are NOT required by anything here. Install them
+# separately if you want to work with those upstream projects.
 
 # Core numerical computing
 numpy>=2.0.0
 pandas>=2.0.0
 scipy>=1.10.0
 
-# Visualization
+# Plotting (shared/visualization, SFC calibration scripts)
 matplotlib>=3.7.0
-seaborn>=0.12.0
-plotly>=5.15.0
 
-# Configuration
+# Configuration files read by the calibration scripts
 pyyaml>=6.0
 
-# Excel support
-openpyxl>=3.1.0
-xlsxwriter>=3.1.0
-
-# Parquet support
-pyarrow>=12.0.0
-
-# Statistical analysis / Econometrics
+# Econometrics (VAR / SVAR models)
 statsmodels>=0.14.0
-linearmodels>=5.0
 
-# Data fetching
-pandas-datareader>=0.10.0
-fredapi>=0.5.0
-
-# --- Macro model packages ---
-
-# SFC models
-sfc-models>=1.0.0
-# pysolve3 installed from Inputs/External_Code/pysolve3/
-
-# DSGE / New Keynesian
-econpizza>=0.6.0
-gEconpy>=1.0.0
-
-# Heterogeneous agent
-econ-ark>=0.15.0
-
-# General macro toolkit
-quantecon>=0.7.0
-
-# JIT compilation (for sequence-jacobian, Quantitative-Macro-Models)
+# JIT compilation (heterogeneous-agent solvers)
 numba>=0.60.0
 
-# Automatic differentiation (econpizza backend)
-jax>=0.4.0
-jaxlib>=0.4.0
+# FRED API access (shared/data_loaders/fred_loader.py); only needed to fetch
+# live series - reading an existing local cache does not require it.
+fredapi>=0.5.0
 
-# Bayesian estimation (for gEconpy, pydsge)
-# pymc>=5.0.0
-# arviz>=0.15.0
-# pydsge  # install separately, heavy PyMC dependency
-
-# Agent-Based modeling
-# abcEconomics  # Python 3.13 incompatible as of 2026-05
-
-# Compatibility (sfc_models needs pkg_resources)
-setuptools<81
-
-# sequence-jacobian installed from Inputs/External_Code/sequence-jacobian/
-
-# Development and testing
+# Testing
 pytest>=7.4.0
-pytest-cov>=4.1.0

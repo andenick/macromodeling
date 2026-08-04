@@ -14,7 +14,8 @@ Key features:
 
 34 equations, ~20 variables, real/nominal with price deflation.
 
-Source: Technical/Knowledge_Base/SFC/Zezza___Fiscal_Policy_in_a_SFC_Model_Levy_WP_494/
+Source: Zezza, G. (2009), "Fiscal Policy and the Economics of Financial
+        Balances", Levy Economics Institute Working Paper No. 494.
 """
 
 import numpy as np

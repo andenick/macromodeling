@@ -97,7 +97,6 @@ Models draw on standard public macroeconomic data sources:
 - **Z.1 Financial Accounts** -- SFC models (sectoral balance sheets, flow of funds)
 - **FRED macro series** -- All traditions (GDP, unemployment, inflation, interest rates)
 - **BEA NIPA** -- Calibration targets across traditions
-- **FAILING_BANKS** -- Financial stability models
 - **Historical vintages** -- Real-time data analysis for VAR
 
 ## Pipelines
