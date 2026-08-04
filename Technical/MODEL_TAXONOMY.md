@@ -267,7 +267,7 @@ Classification of macroeconomic model families targeted for implementation. For 
 
 ## Cross-Tradition Comparisons
 
-Key research questions for AnuData studies:
+Key research questions for cross-tradition studies:
 
 1. **Fiscal policy transmission**: How does a $1 increase in G propagate through SFC vs DSGE vs NK vs VAR?
 2. **Monetary policy**: Interest rate changes in SFC (portfolio rebalancing) vs NK (Euler equation) vs VAR (identified shocks)

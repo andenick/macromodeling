@@ -46,8 +46,8 @@ MacroModeling/
       visualization/     Plotting and comparison tools
       calibration/       Calibration infrastructure
       validation/        Cross-model validation
-    AnuData/             (local-only) Empirical model estimation and comparison
-    ANU_REPLICATOR/      Replication of published data series
+    empirical_studies/   (local-only) Empirical model estimation and comparison
+    replication/         Replication of published data series
     series_registry.json Series registry — single source of truth
     MODEL_TAXONOMY.md    Classification of all model families
     MODEL_CATALOG.md     Specific implementation targets

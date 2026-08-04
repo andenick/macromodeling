@@ -19,7 +19,7 @@ def compute_ratios(project_root: Path = None) -> pd.DataFrame:
     if project_root is None:
         project_root = Path(__file__).parents[3]
 
-    raw_path = project_root / 'Technical' / 'ANU_REPLICATOR' / 'data' / 'raw-data' / 'calibration_targets.csv'
+    raw_path = project_root / 'Technical' / 'replication' / 'data' / 'raw-data' / 'calibration_targets.csv'
     if not raw_path.exists():
         raise FileNotFoundError(f"Run L01 first: {raw_path}")
 
