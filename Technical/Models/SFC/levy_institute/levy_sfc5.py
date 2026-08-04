@@ -18,7 +18,9 @@ Key features:
 
 ~80 core equations (simplified from WP 958's 226).
 
-Source: Technical/Knowledge_Base/SFC/Zezza___Italian_SFC_Quarterly_Model_Levy_WP_958/
+Source: Zezza, G. & Zezza, F. (2020), "A Stock-Flow Consistent Quarterly
+        Model of the Italian Economy", Levy Economics Institute Working
+        Paper No. 958.
 """
 
 import numpy as np

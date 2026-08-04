@@ -15,7 +15,7 @@ Inventory of macroeconomic models. Each entry tracks source, tradition, implemen
 
 ### Godley-Lavoie Textbook Models
 
-Source: Godley & Lavoie (2007, 2012) *Monetary Economics* (575pp, full PDF acquired)
+Source: Godley & Lavoie (2007, 2012) *Monetary Economics*
 
 | Model | Chapter | Description | Status | File |
 |-------|---------|-------------|--------|------|
