@@ -1,6 +1,14 @@
 # External Model Implementations
 
-External open-source macroeconomic model repos downloaded to `Inputs/External_Code/`. These are read-only reference implementations — do not modify originals.
+A survey of the open-source macroeconomic modelling projects this library reads
+alongside its own implementations. **None of them are required** to run anything
+in this repository — `Technical/requirements.txt` lists only what is actually
+imported here. Install any of the projects below from their own upstream source
+if you want to work with them; treat them as read-only references.
+
+Every entry links to its upstream repository. Where this project keeps local
+clones for reference, they live in a gitignored `Inputs/External_Code/` tree that
+is not published here.
 
 ## Python Packages (pip-installed in your virtual environment)
 
@@ -18,83 +26,69 @@ External open-source macroeconomic model repos downloaded to `Inputs/External_Co
 | **jax** | `import jax` | Infra | Automatic differentiation (econpizza backend) | github.com/jax-ml/jax |
 | **fredapi** | `import fredapi` | Data | FRED economic data access | github.com/mortada/fredapi |
 
-## Cloned Repos (Inputs/External_Code/)
+## Reference Projects (upstream sources)
 
 ### SFC Tradition
-| Repo | Language | Contents |
-|------|----------|----------|
-| `monetary-economics/` | Python (IPython notebooks) | Complete Godley-Lavoie Ch 3-10: SIM, SIMEX, PC, LP, REG, OPEN, BMW, BMWK, DIS, DISINF, INSOUT |
-| `SFC_models/` | Python (pip: sfc_models) | Alternative SFC framework, algorithmic equation generation |
-| `pysolve3/` | Python (pip: pysolve3) | SFC equation solver, iterative convergence |
-| `Godley_Lavoie_Python_Codes/` | Python (Jupyter notebooks) | Additional GL model implementations |
+| Project | Language | Contents | Upstream |
+|---------|----------|----------|----------|
+| `monetary-economics/` | Python (IPython notebooks) | Complete Godley-Lavoie Ch 3-10: SIM, SIMEX, PC, LP, REG, OPEN, BMW, BMWK, DIS, DISINF, INSOUT | https://github.com/kennt/monetary-economics |
+| `SFC_models/` | Python (pip: sfc_models) | Alternative SFC framework, algorithmic equation generation | https://github.com/brianr747/SFC_models |
+| `pysolve3/` | Python (pip: pysolve3) | SFC equation solver, iterative convergence | https://github.com/gpetrini/pysolve3 |
 
 ### DSGE / New Keynesian
-| Repo | Language | Contents |
-|------|----------|----------|
-| `econpizza/` | Python (JAX) | Nonlinear DSGE, HANK (1-asset, 2-asset), examples in YAML |
-| `gEconpy/` | Python (PyMC) | DSGE toolkit with auto FOC derivation, .GCN model files |
-| `pydsge/` | Python (PyMC) | DSGE with occasionally binding constraints, estimation |
-| `DSGE.jl/` | **Julia** | NY Fed DSGE model (Smets-Wouters variant). Needs Julia 1.6-1.9 |
-| `DSGE_mod/` | **Dynare/MATLAB** | Smets-Wouters 2007, Gali 2010, Ascari-Sbordone, many more |
-| `MMB/` | **Dynare/Octave** | MMB GUI (Electron app + 153+ models) |
-| `mmb-rep/` | **Dynare/MATLAB** | MMB replication files — 153+ .mod files with documentation |
+| Project | Language | Contents | Upstream |
+|---------|----------|----------|----------|
+| `econpizza/` | Python (JAX) | Nonlinear DSGE, HANK (1-asset, 2-asset), examples in YAML | https://github.com/gboehl/econpizza |
+| `gEconpy/` | Python (PyMC) | DSGE toolkit with auto FOC derivation, .GCN model files | https://github.com/jessegrabowski/gEconpy |
+| `pydsge/` | Python (PyMC) | DSGE with occasionally binding constraints, estimation | https://github.com/gboehl/pydsge |
+| `DSGE.jl/` | **Julia** | NY Fed DSGE model (Smets-Wouters variant). Needs Julia 1.6-1.9 | https://github.com/FRBNY-DSGE/DSGE.jl |
+| `DSGE_mod/` | **Dynare/MATLAB** | Smets-Wouters 2007, Gali 2010, Ascari-Sbordone, many more | https://github.com/JohannesPfeifer/DSGE_mod |
+| `MMB/` | **Dynare/Octave** | MMB GUI (Electron app + 153+ models) | https://www.macromodelbase.com/ |
+| `mmb-rep/` | **Dynare/MATLAB** | MMB replication files — 153+ .mod files with documentation | https://www.macromodelbase.com/ |
 
 ### Heterogeneous Agent
-| Repo | Language | Contents |
-|------|----------|----------|
-| `HARK/` | Python (pip: econ-ark) | ConsIndShock, ConsAggShock, Portfolio, Market, lifecycle |
-| `sequence-jacobian/` | Python (NumPy/SciPy/Numba) | SSJ framework: Krusell-Smith, HANK, RBC examples |
-
-### RBC / Neoclassical Growth
-| Repo | Language | Contents |
-|------|----------|----------|
-| `Quantitative-Macro-Models/` | Python + MATLAB | RBC, Aiyagari, Krusell-Smith, neoclassical growth |
-
-### Heterogeneous Agent (new)
-| Repo | Language | Contents |
-|------|----------|----------|
-| `RA_HetAgents/` | Python | Representative agent and heterogeneous agent models |
+| Project | Language | Contents | Upstream |
+|---------|----------|----------|----------|
+| `HARK/` | Python (pip: econ-ark) | ConsIndShock, ConsAggShock, Portfolio, Market, lifecycle | https://github.com/econ-ark/HARK |
+| `sequence-jacobian/` | Python (NumPy/SciPy/Numba) | SSJ framework: Krusell-Smith, HANK, RBC examples | https://github.com/shade-econ/sequence-jacobian |
+| `RA_HetAgents/` | Python | Representative agent and heterogeneous agent models | https://github.com/nikolakou/RA_HetAgents |
 
 ### Agent-Based
-| Repo | Language | Contents |
-|------|----------|----------|
-| `abce/` | Python | abcEconomics: production, trade, consumption ABM framework |
-| `BeforeIT.jl/` | **Julia** | Banca d'Italia ABM: multi-sector, multi-country |
-| `computational-economy/` | **Java** | Agent-based computational economics framework |
+| Project | Language | Contents | Upstream |
+|---------|----------|----------|----------|
+| `abce/` | Python | abcEconomics: production, trade, consumption ABM framework | https://github.com/AB-CE/abce |
+| `BeforeIT.jl/` | **Julia** | Banca d'Italia ABM: multi-sector, multi-country | https://github.com/bancaditalia/BeforeIT.jl |
+| `computational-economy/` | **Java** | Agent-based computational economics framework | https://github.com/uwol/computational-economy |
 
 ### Input-Output
-| Repo | Language | Contents |
-|------|----------|----------|
-| `iopy/` | Python | Leontief and Ghosh models, OECD I-O data support |
+| Project | Language | Contents | Upstream |
+|---------|----------|----------|----------|
+| `iopy/` | Python | Leontief and Ghosh models, OECD I-O data support | https://github.com/WWakker/iopy |
 
 ### Overlapping Generations
-| Repo | Language | Contents |
-|------|----------|----------|
-| `OG-Core/` | Python | PSL overlapping generations core model (Tax Policy) |
+| Project | Language | Contents | Upstream |
+|---------|----------|----------|----------|
+| `OG-Core/` | Python | PSL overlapping generations core model (Tax Policy) | https://github.com/PSLmodels/OG-Core |
 
 ### General Frameworks
-| Repo | Language | Contents |
-|------|----------|----------|
-| `Framework/` | Python | General economic modelling framework |
-| `Six_lectures_on_sfc_models/` | R/Python | Verps SFC model lectures |
-| `DIY-Macro-sim-website/` | R/Quarto | 15+ classic macro models (Kaldor, Hicks, Lewis, etc.) |
+| Project | Language | Contents | Upstream |
+|---------|----------|----------|----------|
+| `Six_lectures_on_sfc_models/` | R/Python | Six lectures on SFC models (Passarella) | https://github.com/marcoverpas/Six_lectures_on_sfc_models |
+| `DIY-Macro-sim-website/` | R/Quarto | 15+ classic macro models (Kaldor, Hicks, Lewis, etc.) | https://github.com/DIY-Macro-Sim/DIY-Macro-sim-website |
 
-## Runtime Requirements
+## Runtime Notes
 
-### Python (all working)
-- Python 3.13.7 in a virtual environment
-- All 11 packages verified working
-
-### Julia (partially working)
-- Julia 1.12.6 installed via winget
-- DSGE.jl requires Julia 1.6-1.9 (dependency conflict with 1.12)
-- **To fix**: Install Julia 1.10 LTS via juliaup, then `Pkg.add("DSGE")`
-- Cloned source code in `DSGE.jl/` is fully readable as reference
-
-### Dynare/Octave (needs manual install)
-- Dynare 7.0 installer at `Inputs/External_Code/dynare-7.0-win.exe` (92 MB)
-- Run installer (needs admin/UAC), installs Octave bundled
-- Then: open Octave, `addpath` to Dynare, run any .mod file from `DSGE_mod/` or `mmb-rep/`
+- **Python** — the projects listed above are pip-installable and were last
+  exercised on Python 3.13. Install them individually from their upstream
+  sources; none is required by this repository.
+- **Julia** — `DSGE.jl` pins older Julia releases and does not resolve on the
+  newest versions. If you need to run it rather than read it, install a
+  supported Julia via [juliaup](https://github.com/JuliaLang/juliaup) and then
+  `Pkg.add("DSGE")`. See `JULIA_DSGE_GUIDE.md`.
+- **Dynare / Octave** — the `.mod` files in `DSGE_mod` and the Macroeconomic
+  Model Data Base need a Dynare install (bundled with Octave), available from
+  [dynare.org](https://www.dynare.org/download/). Once installed, `addpath` to
+  Dynare in Octave and run any `.mod` file.
 
 ## Quick Start Examples
 
@@ -134,7 +128,8 @@ for _ in range(50): m.solve(iterations=100, threshold=1e-4)
 ### Sequence-Space Jacobian
 ```python
 import sequence_jacobian as sj
-# See notebooks in Inputs/External_Code/sequence-jacobian/notebooks/
+# See the notebooks/ directory in the upstream repository:
+# https://github.com/shade-econ/sequence-jacobian
 ```
 
 ## Mapping to MODEL_CATALOG.md

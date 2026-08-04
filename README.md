@@ -30,6 +30,9 @@ of the published repository and will not appear on a fresh clone.
 
 ```
 MacroModeling/
+  LICENSE                MIT (code) + CC BY 4.0 (outputs/docs)
+  CITATION.cff           machine-readable citation metadata
+  .env.example           template for local API keys / data paths
   Inputs/                (local-only) source PDFs, data, vendored code
     Papers/              Source PDFs organized by tradition
     Data/                Economic data (FRED, BEA, Z.1)
@@ -56,6 +59,60 @@ MacroModeling/
     Reports/             Analysis reports (LaTeX -> PDF)
     Comparisons/         Cross-tradition comparison results
 ```
+
+## Installation
+
+Requires Python 3.11+ (developed on 3.13).
+
+```bash
+git clone https://github.com/andenick/macromodeling.git
+cd macromodeling
+
+python -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+
+pip install -r Technical/requirements.txt
+```
+
+Verify the install by running the test suite from the repository root:
+
+```bash
+pytest Technical/tests/test_all_models.py
+```
+
+A fresh clone reports **159 passed, 2 skipped**. The two skips are studies
+that depend on a local-only data tree which is not part of this repository
+(see the Architecture section); every model implementation is exercised.
+
+`Technical/requirements.txt` lists only what this repository actually imports.
+The external model packages surveyed in `Technical/External/README.md`
+(econpizza, gEconpy, econ-ark, quantecon, sfc_models, ...) are optional and
+are not needed to run anything here.
+
+## API keys — bring your own
+
+No key is required to run the models, the test suite, or any simulation.
+Keys are only needed to *fetch* live economic series.
+
+Copy [`.env.example`](.env.example) to `.env` (gitignored) and fill in your
+own values:
+
+```bash
+cp .env.example .env
+```
+
+| Variable | Needed for | Where to get it |
+|----------|-----------|-----------------|
+| `FRED_API_KEY` | fetching FRED series via `Technical/shared/data_loaders/fred_loader.py` | free from [FRED](https://fredaccount.stlouisfed.org/apikeys) |
+| `DATA_KEYS` | optional: absolute path to an external key-store `.env` holding a `FRED_API_KEY=` line | your own machine |
+| `DATA_ROOT` | optional: root of a local ALFRED / Z.1 / FRED CSV tree, used by the data loaders | your own machine |
+
+Without a key or a local data tree, the calibration scripts fall back to
+**synthetic placeholder series**. Those are fabricated, not observed. Every
+artifact they produce is labelled `synthetic`, and `V01_validate_targets.py`
+reports such rows as `NOT_VALIDATED` rather than passing them against
+published benchmarks — a benchmark check on fabricated numbers is not
+evidence of anything.
 
 ## Quick Start
 
