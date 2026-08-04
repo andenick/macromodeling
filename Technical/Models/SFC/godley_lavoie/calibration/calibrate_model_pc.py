@@ -5,7 +5,8 @@ Model PC Calibration Script
 Calibrate Model PC (Portfolio Choice) parameters to US historical data.
 
 This script:
-1. Loads consumption, income, and wealth data from Robin
+1. Loads consumption, income, and wealth data from the local data store
+   (ALFRED + Z.1 loaders; see .env.example, DATA_ROOT)
 2. Estimates consumption function parameters (alpha1, alpha2)
 3. Estimates portfolio choice parameters (lambda0, lambda1, lambda2)
 4. Validates model fit against historical data

@@ -3,7 +3,8 @@ FRED Data Loader
 ==================
 
 Pull macroeconomic time series directly from FRED via fredapi.
-Stores locally in a project cache directory (Inputs/FRED/).
+Stores locally in a project cache directory: $DATA_ROOT/FRED if DATA_ROOT is
+set (see .env.example), otherwise the repo-relative Inputs/FRED/.
 
 Covers 1947Q1-present for most series. Full interest rate coverage from 1954Q3.
 """
@@ -42,13 +43,25 @@ class FREDLoader:
     """Load macro data from FRED. Caches locally."""
 
     def __init__(self, api_key: Optional[str] = None, cache_dir: Optional[str] = None):
-        self.cache_dir = Path(cache_dir) if cache_dir else Path(__file__).parents[3] / 'Inputs' / 'FRED'
+        self.cache_dir = Path(cache_dir) if cache_dir else self.default_cache_dir()
         self.cache_dir.mkdir(parents=True, exist_ok=True)
 
         self._fred = None
         self._api_key = api_key
         if api_key is None:
             self._api_key = self._resolve_api_key()
+
+    @staticmethod
+    def default_cache_dir() -> Path:
+        """Where cached FRED CSVs live when no cache_dir is passed.
+
+        $DATA_ROOT/FRED if DATA_ROOT is set (the convention shared with
+        alfred_loader and z1_loader), else the repo-relative Inputs/FRED.
+        """
+        root = os.environ.get('DATA_ROOT')
+        if root:
+            return Path(root) / 'FRED'
+        return Path(__file__).parents[3] / 'Inputs' / 'FRED'
 
     @staticmethod
     def _resolve_api_key() -> Optional[str]:

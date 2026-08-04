@@ -22,6 +22,7 @@ Output: data/raw-data/calibration_targets.csv
 
 import hashlib
 import json
+import os
 import warnings
 import numpy as np
 import pandas as pd
@@ -59,6 +60,22 @@ DEFAULT_TARGETS = {
     'gini_income': {'mean': 0.40, 'std': 0.03, 'trend': 0.002, 'source': 'Census'},
     'population_growth': {'mean': 0.01, 'std': 0.003, 'trend': -0.001, 'source': 'FRED:POPTHM'},
 }
+
+
+def resolve_data_dir(project_root: Path, data_dir=None) -> Path:
+    """Directory searched for observed calibration CSVs.
+
+    Resolution order, matching the other shared data loaders:
+      1. an explicit ``data_dir`` argument,
+      2. the ``DATA_ROOT`` environment variable (see .env.example),
+      3. the repo-relative ``Inputs/Data`` tree.
+    """
+    if data_dir is not None:
+        return Path(data_dir)
+    root = os.environ.get('DATA_ROOT')
+    if root:
+        return Path(root)
+    return Path(project_root) / 'Inputs' / 'Data'
 
 
 def stable_seed(name: str) -> int:
@@ -112,8 +129,11 @@ def _provenance_header(provenance: Dict[str, Dict]) -> str:
     return "\n".join(lines) + "\n"
 
 
-def load_targets(project_root: Path = None) -> pd.DataFrame:
+def load_targets(project_root: Path = None, data_dir=None) -> pd.DataFrame:
     """Load calibration targets from the local data store, or fabricate them.
+
+    ``data_dir`` overrides where observed CSVs are looked for; by default it is
+    resolved by :func:`resolve_data_dir` (DATA_ROOT, else Inputs/Data).
 
     Returns the target DataFrame. Provenance (which series are observed and
     which are fabricated) is written to calibration_targets_provenance.csv and
@@ -125,7 +145,7 @@ def load_targets(project_root: Path = None) -> pd.DataFrame:
         project_root = Path(__file__).parents[4]
 
     registry_path = project_root / 'Technical' / 'series_registry.json'
-    store_dir = project_root / 'Inputs' / 'Robin'
+    store_dir = resolve_data_dir(project_root, data_dir)
 
     # Read registry
     targets = DEFAULT_TARGETS.copy()

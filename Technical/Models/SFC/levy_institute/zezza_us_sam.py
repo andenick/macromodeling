@@ -13,7 +13,7 @@ simulation models, this is primarily an accounting framework that:
 - Decomposes financial asset accumulation
 - Validates stock-flow consistency of empirical data
 
-The SAM can be populated with Robin data (FRED, BEA Z.1 Financial Accounts)
+The SAM can be populated with local data (FRED, BEA Z.1 Financial Accounts)
 to produce a US sectoral balance framework.
 
 14 equations from WP 919 + SAM construction methodology.

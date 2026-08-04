@@ -280,7 +280,11 @@ def run_variability():
 
 
 def run_historical():
-    """Phase 3: Historical calibration (uses cached/synthetic data)."""
+    """Phase 3: Historical calibration.
+
+    Uses the FRED cache when it is populated; falls back to synthetic ratios
+    otherwise, and says so loudly. A synthetic run is not an empirical result.
+    """
     from fred_loader import FREDLoader
     from historical_validation import HistoricalCalibrator, HISTORICAL_ERAS
 
@@ -288,14 +292,20 @@ def run_historical():
     print("PHASE 3: HISTORICAL — Era-Based Calibration")
     print("=" * 70)
 
-    cache_dir = os.path.join(base, '..', 'Inputs', 'Robin', 'FRED')
-    loader = FREDLoader(cache_dir=cache_dir)
+    # Use the loader's own cache location ($DATA_ROOT/FRED, else Inputs/FRED).
+    # Passing a different directory here silently degraded this phase to
+    # synthetic ratios for everyone, because nothing ever wrote to it.
+    loader = FREDLoader()
     data = loader.load_cached()
 
     if data.empty:
-        print("  No FRED data cached. Using synthetic calibration targets.")
+        print(f"  !! No FRED data cached under {loader.cache_dir}.")
+        print("  !! PHASE 3 IS RUNNING ON SYNTHETIC RATIOS - these are stylised")
+        print("  !! post-war averages, not observations, and nothing below is an")
+        print("  !! empirical result. Set FRED_API_KEY (see .env.example) and")
+        print("  !! fetch the series to run this phase against data.")
         ratios = loader._synthetic_ratios()
-        print(f"  Synthetic targets: {ratios}")
+        print(f"  Synthetic (NOT observed) targets: {ratios}")
 
         # Demonstrate era-based analysis with default targets
         print("\n  --- Era Analysis (default targets) ---")
@@ -312,7 +322,8 @@ def run_historical():
             ss_Y = r['Y'].iloc[-1]
             print(f"    SIM baseline Y* = {ss_Y:.1f}")
     else:
-        print(f"  Loaded {len(data.columns)} FRED series, {len(data)} observations")
+        print(f"  Loaded {len(data.columns)} FRED series, {len(data)} observations "
+              f"from {loader.cache_dir}")
         calibrator = HistoricalCalibrator(data)
 
         for era_name, era in HISTORICAL_ERAS.items():
