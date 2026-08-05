@@ -9,8 +9,8 @@ Technical/Knowledge_Base/
 Technical/logs/
 Technical/archive/
 Technical/empirical_studies/
-Technical/HDARP_Processing/
-Technical/HDARP_Integration/
+Technical/*_Processing/
+Technical/*_Integration/
 **/data/raw/
 **/data/processed/
 
@@ -107,7 +107,7 @@ Thumbs.db
 *.backup_*
 .backup_*
 
-# --- Internal session/process docs (Arcanum Publication Hygiene Standard) ---
+# --- Internal session/process docs (publication hygiene standard) ---
 **/Handoffs/
 **/HANDOFF_*.md
 **/*HANDOFF*.md
