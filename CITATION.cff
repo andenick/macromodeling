@@ -6,7 +6,7 @@ authors:
   - family-names: Anderson
     given-names: Nicholas
     email: nickawebbox@gmail.com
-    affiliation: "The New School for Social Research"
+    website: "https://www.nickanderson.us/"
 repository-code: "https://github.com/andenick/macromodeling"
 abstract: >-
   A comprehensive macroeconomic model library spanning heterodox and mainstream
