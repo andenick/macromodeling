@@ -74,6 +74,17 @@ source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r Technical/requirements.txt
 ```
 
+## Setup
+
+1. Install: `pip install -r Technical/requirements.txt` (see Installation above).
+2. Copy `.env.example` to `.env`. Every variable is optional; set `DATA_ROOT` only if you keep a local
+   ALFRED / Z.1 / FRED CSV tree (it may be relative to the repository).
+3. Check the setup: `python scripts/check_setup.py` prints `OK` or `MISSING <name>: <how to fix>` for each
+   variable and exits 1 only if a required one is missing.
+
+Paths are resolved in `paths.py`: command-line option, environment variable, `.env`, then a default inside
+the repository.
+
 Verify the install by running the test suite from the repository root:
 
 ```bash

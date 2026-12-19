@@ -1,0 +1,44 @@
+# Recorded exemptions for the Portable Paths checker. Each entry is one file, because every flagged
+# line in that file has the same public reason.
+
+[[allow]]
+path = "CITATION.cff"
+class = "private-name"
+reason = "Author name and personal-site link in the citation metadata; allowed in public repositories by the author identity policy"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "LICENSE"
+class = "private-name"
+reason = "Copyright holder name (the author); allowed in public repositories by the author identity policy"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "README.md"
+class = "private-name"
+reason = "Names the scholar whose published model is implemented here; a public subject of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "Technical/MODEL_CATALOG.md"
+class = "private-name"
+reason = "Names the scholar whose published model is implemented here; a public subject of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "Technical/MODEL_TAXONOMY.md"
+class = "private-name"
+reason = "Names the scholar whose published model is implemented here; a public subject of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30
+
+[[allow]]
+path = "Technical/Models/Sraffian/shaikh_regulating.py"
+class = "private-name"
+reason = "Model module named for and citing the scholar whose published model it implements; a public subject of the repository"
+owner = "repository-maintainer"
+review_by = 2027-06-30

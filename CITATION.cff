@@ -5,7 +5,6 @@ type: software
 authors:
   - family-names: Anderson
     given-names: Nicholas
-    email: nickawebbox@gmail.com
     website: "https://www.nickanderson.us/"
 repository-code: "https://github.com/andenick/macromodeling"
 abstract: >-
