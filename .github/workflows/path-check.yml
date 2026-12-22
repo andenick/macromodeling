@@ -1,16 +1,14 @@
 name: path-check
-# Manual only for now. Switch to `on: [push, pull_request]` once the shared checker
-# repository is published; until then a push trigger would fail.
-on: workflow_dispatch
+# Private-path check (Portable Paths). Runs the shared checker at a pinned commit:
+# https://github.com/andenick/repo-portability
+on: [push, pull_request]
+permissions:
+  contents: read
 jobs:
   path-check:
-    # Caller form of the reusable workflow (pin the full commit SHA when published):
-    #   uses: <owner>/<checker-repo>/.github/workflows/path-check.yml@<sha>
-    #   with:
-    #     visibility: public
-    #     history: true
-    #     checker_repository: <owner>/<checker-repo>
-    #     checker_ref: <sha>
-    runs-on: ubuntu-latest
-    steps:
-      - run: echo "path-check is not enabled yet; see the comment at the top of this file"
+    uses: andenick/repo-portability/.github/workflows/path-check.yml@03fd085e4c93eb3af341215c1f9a512652582aa0
+    with:
+      visibility: public
+      history: true
+      checker_repository: andenick/repo-portability
+      checker_ref: 03fd085e4c93eb3af341215c1f9a512652582aa0
